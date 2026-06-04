@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Director_AI</title>
+    <link rel="stylesheet" href="Assets/css/style.css" />
+  </head>
+  <body data-mode="director" data-text-size="m">
+    <div class="ambient" aria-hidden="true">
+      <span class="beam"></span>
+      <span class="film-strip strip-one"></span>
+      <span class="film-strip strip-two"></span>
+      <span class="dust dust-one"></span>
+      <span class="dust dust-two"></span>
+    </div>
+
+    <main class="app-shell">
+      <aside class="side-rail">
+        <div class="brand-lockup">
+          <img src="Assets/img/director-logo.svg" alt="Director_AI logo" />
+          <div>
+            <p>Director_AI</p>
+            <span>Local Ollama cinema</span>
+          </div>
+        </div>
+
+        <nav class="section-nav" aria-label="App sections">
+          <button class="nav-button active" type="button" data-section="director">
+            <span>AI Director</span>
+            <small>PG-13 emotional films</small>
+          </button>
+          <button class="nav-button" type="button" data-section="mini">
+            <span>Mini Director</span>
+            <small>G-rated kids stories</small>
+          </button>
+          <button class="nav-button" type="button" data-section="storytelling">
+            <span>Storytelling</span>
+            <small>Reader and saved stories</small>
+          </button>
+          <button class="nav-button" type="button" data-section="settings">
+            <span>Settings</span>
+            <small>Models, library, safety</small>
+          </button>
+        </nav>
+
+        <div class="privacy-note">
+          <strong>Local by default</strong>
+          <p>Stories stream from your Ollama host. Data link saves only after you activate it.</p>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <section class="screen active" id="directorScreen">
+          <header class="screen-header">
+            <div>
+              <p class="eyebrow">AI Director</p>
+              <h1>The old master listens for the human truth.</h1>
+            </div>
+            <span class="status-pill" id="directorStatus">Ready</span>
+          </header>
+
+          <div class="director-grid">
+            <form class="director-form" data-mode="director">
+              <label for="directorPrompt">Pitch the film</label>
+              <textarea id="directorPrompt" rows="8" maxlength="3000" placeholder="A retired railway cook returns home and finds every station clock stopped at the hour his daughter left."></textarea>
+
+              <div class="chip-row" aria-label="AI Director prompt suggestions">
+                <button type="button" data-chip="A tender family drama about forgiveness">Family drama</button>
+                <button type="button" data-chip="A mystery where the town hides one impossible secret">Mystery</button>
+                <button type="button" data-chip="A bittersweet road movie about an aging musician">Road movie</button>
+              </div>
+
+              <label for="directorUpdate">Refine or update</label>
+              <textarea id="directorUpdate" rows="4" maxlength="1400" placeholder="Make the ending sadder, add a sidekick, or make the final scene feel more poetic."></textarea>
+
+              <div class="action-row">
+                <button class="primary-action" type="submit">Create story</button>
+                <button class="secondary-action" type="button" data-update="director">↻ Update story</button>
+              </div>
+            </form>
+
+            <article class="live-output" id="directorOutput" aria-live="polite">
+              <p class="empty-copy">Your AI Director story will stream here.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="screen" id="miniScreen">
+          <header class="screen-header">
+            <div>
+              <p class="eyebrow">Mini Director</p>
+              <h1>Bright adventures, kind choices, happy endings.</h1>
+            </div>
+            <span class="status-pill" id="miniStatus">Ready</span>
+          </header>
+
+          <div class="director-grid">
+            <form class="director-form" data-mode="mini">
+              <label for="miniPrompt">Pitch the mini story</label>
+              <textarea id="miniPrompt" rows="8" maxlength="1800" placeholder="A shy child and a funny kite help a tiny cloud find its way home before sunset."></textarea>
+
+              <div class="chip-row" aria-label="Mini Director prompt suggestions">
+                <button type="button" data-chip="A friendly school adventure about sharing">School adventure</button>
+                <button type="button" data-chip="A tiny garden world where friends solve a gentle problem">Garden world</button>
+                <button type="button" data-chip="A cheerful space trip with teamwork and snacks">Space trip</button>
+              </div>
+
+              <label for="miniUpdate">Refine or update</label>
+              <textarea id="miniUpdate" rows="4" maxlength="900" placeholder="Make it funnier, add teamwork, or give the ending a tiny surprise."></textarea>
+
+              <div class="action-row">
+                <button class="primary-action" type="submit">Create mini story</button>
+                <button class="secondary-action" type="button" data-update="mini">↻ Update story</button>
+              </div>
+            </form>
+
+            <article class="live-output" id="miniOutput" aria-live="polite">
+              <p class="empty-copy">Your Mini Director story will stream here.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="screen reader-screen" id="storytellingScreen">
+          <header class="screen-header">
+            <div>
+              <p class="eyebrow">Storytelling</p>
+              <h1>A clean room for the latest story.</h1>
+            </div>
+            <select id="storyPicker" aria-label="Saved story picker">
+              <option value="">Latest story</option>
+            </select>
+          </header>
+          <article class="reader" id="readerOutput">
+            <p class="empty-copy">Generate a story, or choose one from your saved library.</p>
+          </article>
+        </section>
+
+        <section class="screen settings-screen" id="settingsScreen">
+          <header class="screen-header">
+            <div>
+              <p class="eyebrow">Settings</p>
+              <h1>Your local story studio controls.</h1>
+            </div>
+            <span class="status-pill" id="modelStatus">Checking Ollama</span>
+          </header>
+
+          <div class="settings-grid">
+            <section class="settings-panel">
+              <h2>Model</h2>
+              <label for="modelSelect">Ollama model</label>
+              <select id="modelSelect"></select>
+              <p id="modelHint">Detecting local models...</p>
+              <button class="secondary-action full" type="button" id="refreshModels">Refresh models</button>
+
+              <label for="temperature">Creativity</label>
+              <input id="temperature" type="range" min="0.1" max="1.2" value="0.72" step="0.01" />
+              <output id="temperatureValue">0.72</output>
+
+              <label for="storyLength">Story length</label>
+              <select id="storyLength">
+                <option value="short">Short</option>
+                <option value="medium" selected>Medium</option>
+                <option value="long">Long</option>
+              </select>
+            </section>
+
+            <section class="settings-panel">
+              <h2>Reading</h2>
+              <div class="segmented" role="group" aria-label="Text size">
+                <button type="button" data-text-size="s">S</button>
+                <button class="active" type="button" data-text-size="m">M</button>
+                <button type="button" data-text-size="l">L</button>
+              </div>
+
+              <label class="toggle-row">
+                <input type="checkbox" id="reduceMotion" />
+                <span>Reduce-motion background</span>
+              </label>
+
+              <label class="toggle-row">
+                <input type="checkbox" id="strictMode" />
+                <span>Strict mode for AI Director</span>
+              </label>
+            </section>
+
+            <section class="settings-panel">
+              <h2>Data link</h2>
+              <p>Off by default. When active, every new story is saved on this device.</p>
+              <button class="primary-action full" type="button" id="dataLinkButton">Activate data link</button>
+              <p id="dataLinkStatus">Data link is off.</p>
+            </section>
+
+            <section class="settings-panel library-panel">
+              <div class="panel-title-row">
+                <h2>Library</h2>
+                <div>
+                  <a class="secondary-link" href="/api/library/export">Export all</a>
+                  <button class="secondary-link danger" type="button" id="clearLibrary">Clear</button>
+                </div>
+              </div>
+              <div class="library-list" id="libraryList">
+                <p class="empty-copy">No saved stories yet.</p>
+              </div>
+            </section>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="Assets/js/app.js"></script>
+  </body>
+</html>

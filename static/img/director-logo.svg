@@ -1,0 +1,50 @@
+<svg width="420" height="420" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="56" y1="38" x2="356" y2="380" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#EEF4F8"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="148" y1="138" x2="284" y2="286" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#35C8B2"/>
+      <stop offset=".52" stop-color="#14847D"/>
+      <stop offset="1" stop-color="#263858"/>
+    </linearGradient>
+    <linearGradient id="signal" x1="96" y1="101" x2="330" y2="326" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F3C84B"/>
+      <stop offset=".48" stop-color="#2BB3A3"/>
+      <stop offset="1" stop-color="#D65F4B"/>
+    </linearGradient>
+    <clipPath id="slateClip">
+      <path d="M98 126H321L340 187H79L98 126Z"/>
+    </clipPath>
+  </defs>
+  <rect width="420" height="420" rx="78" fill="url(#bg)"/>
+  <path d="M64 306C112 345 166 366 220 362C278 358 318 329 356 286" stroke="#DCE6EF" stroke-width="12" stroke-linecap="round"/>
+  <path d="M63 116C104 67 162 46 224 53C277 59 322 86 356 132" stroke="#DCE6EF" stroke-width="12" stroke-linecap="round"/>
+  <path d="M91 184H329C343 184 354 195 354 209V297C354 311 343 322 329 322H91C77 322 66 311 66 297V209C66 195 77 184 91 184Z" fill="#172033"/>
+  <path d="M98 126H321L340 187H79L98 126Z" fill="#263858"/>
+  <g clip-path="url(#slateClip)">
+    <path d="M118 112L77 197" stroke="#F3C84B" stroke-width="18" stroke-linecap="round"/>
+    <path d="M178 112L137 197" stroke="#2BB3A3" stroke-width="18" stroke-linecap="round"/>
+    <path d="M238 112L197 197" stroke="#F7FAFC" stroke-width="18" stroke-linecap="round" opacity=".92"/>
+    <path d="M298 112L257 197" stroke="#D65F4B" stroke-width="18" stroke-linecap="round"/>
+    <path d="M351 117L310 202" stroke="#F3C84B" stroke-width="18" stroke-linecap="round"/>
+  </g>
+  <path d="M104 250C135 210 168 190 210 190C252 190 285 210 316 250C285 290 252 310 210 310C168 310 135 290 104 250Z" fill="#F7FAFC"/>
+  <circle cx="210" cy="250" r="76" fill="#172033"/>
+  <circle cx="210" cy="250" r="58" fill="url(#lens)"/>
+  <path d="M210 190L238 222M238 222L224 263M224 263L181 270M181 270L152 238M152 238L166 197M166 197L210 190" stroke="#F7FAFC" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="210" cy="250" r="24" fill="#F7FAFC"/>
+  <circle cx="210" cy="250" r="11" fill="#172033"/>
+  <path d="M118 91C154 65 196 58 238 72" stroke="url(#signal)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M288 88C317 106 337 132 347 164" stroke="#2BB3A3" stroke-width="14" stroke-linecap="round"/>
+  <path d="M72 184C78 152 94 125 118 103" stroke="#D65F4B" stroke-width="14" stroke-linecap="round"/>
+  <path d="M120 342H320" stroke="#263858" stroke-width="16" stroke-linecap="round"/>
+  <path d="M142 342L128 374" stroke="#2BB3A3" stroke-width="12" stroke-linecap="round"/>
+  <path d="M280 342L294 374" stroke="#D65F4B" stroke-width="12" stroke-linecap="round"/>
+  <path d="M157 342H267" stroke="#F3C84B" stroke-width="8" stroke-linecap="round" stroke-dasharray="18 14"/>
+  <circle cx="88" cy="101" r="11" fill="#F3C84B"/>
+  <circle cx="338" cy="103" r="11" fill="#2BB3A3"/>
+  <circle cx="345" cy="322" r="11" fill="#D65F4B"/>
+  <path d="M88 101L151 149M338 103L276 148M345 322L280 294" stroke="#263858" stroke-width="5" stroke-linecap="round" opacity=".28"/>
+</svg>
