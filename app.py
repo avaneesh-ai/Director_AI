@@ -31,9 +31,21 @@ def load_dotenv():
 
 load_dotenv()
 
-OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/")
-OLLAMA_API_KEY = os.getenv("OLLAMA_API_KEY", "")
-DIRECTOR_MODEL = os.getenv("DIRECTOR_MODEL", "llama3:latest")
+
+def normalize_ollama_host(value):
+    host = (value or "http://127.0.0.1:11434").strip().rstrip("/")
+    if host.endswith("/api"):
+        host = host[:-4].rstrip("/")
+    return host
+
+
+OLLAMA_HOST = normalize_ollama_host(os.getenv("OLLAMA_HOST"))
+OLLAMA_API_KEY = os.getenv("OLLAMA_API_KEY", "").strip()
+OLLAMA_IS_CLOUD = "ollama.com" in OLLAMA_HOST.lower()
+DIRECTOR_MODEL = os.getenv(
+    "DIRECTOR_MODEL",
+    "gpt-oss:120b" if OLLAMA_IS_CLOUD and OLLAMA_API_KEY else "llama3:latest",
+).strip()
 DIRECTOR_TIMEOUT = int(os.getenv("DIRECTOR_TIMEOUT", "120"))
 
 app = Flask(__name__)
@@ -126,12 +138,16 @@ def api_models():
     try:
         raw_models = ollama_json("GET", "/api/tags").get("models", [])
         model_names = [model.get("name", "") for model in raw_models if model.get("name")]
+        if not model_names and DIRECTOR_MODEL:
+            model_names = [DIRECTOR_MODEL]
         grouped = group_models(model_names)
         recommended = choose_recommended_model(model_names)
         return jsonify(
             {
                 "online": True,
                 "host": OLLAMA_HOST,
+                "cloud": OLLAMA_IS_CLOUD,
+                "apiKeyConfigured": bool(OLLAMA_API_KEY),
                 "models": model_names,
                 "groups": grouped,
                 "recommended": recommended,
@@ -140,10 +156,29 @@ def api_models():
             }
         )
     except Exception as exc:
+        if OLLAMA_IS_CLOUD and OLLAMA_API_KEY and DIRECTOR_MODEL:
+            model_names = [DIRECTOR_MODEL]
+            return jsonify(
+                {
+                    "online": True,
+                    "host": OLLAMA_HOST,
+                    "cloud": True,
+                    "apiKeyConfigured": True,
+                    "models": model_names,
+                    "groups": group_models(model_names),
+                    "recommended": DIRECTOR_MODEL,
+                    "defaultModel": DIRECTOR_MODEL,
+                    "suggested": SUGGESTED_MODELS,
+                    "warning": "Cloud API key is configured. Model listing was unavailable, so the configured DIRECTOR_MODEL will be used.",
+                }
+            )
+
         return jsonify(
             {
                 "online": False,
                 "host": OLLAMA_HOST,
+                "cloud": OLLAMA_IS_CLOUD,
+                "apiKeyConfigured": bool(OLLAMA_API_KEY),
                 "models": [],
                 "groups": {},
                 "recommended": DIRECTOR_MODEL,
@@ -355,6 +390,10 @@ def stream_ollama(model, system_prompt, user_prompt, temperature):
         timeout=DIRECTOR_TIMEOUT,
         stream=True,
     ) as response:
+        if response.status_code == 401:
+            raise RuntimeError("Ollama rejected the request. Check OLLAMA_API_KEY.")
+        if response.status_code == 404:
+            raise RuntimeError(f"Ollama could not find model '{model}'. Check DIRECTOR_MODEL.")
         response.raise_for_status()
         for line in response.iter_lines(decode_unicode=True):
             if not line:

@@ -131,19 +131,19 @@ function showSection(section) {
 
 async function loadModels() {
   setModelStatus("Checking Ollama", false);
-  els.modelHint.textContent = "Detecting local models...";
+  els.modelHint.textContent = "Detecting Ollama models...";
 
   try {
     const data = await getJson("/api/models");
     renderModelOptions(data.groups, data.recommended);
     state.model = data.recommended;
     els.modelSelect.value = data.recommended;
-    setModelStatus("Ollama online", false);
-    els.modelHint.textContent = `Recommended for storytelling: ${data.recommended}`;
+    setModelStatus(data.cloud ? "Cloud ready" : "Ollama online", false);
+    els.modelHint.textContent = data.warning || `Recommended for storytelling: ${data.recommended}`;
   } catch (error) {
     setModelStatus("Ollama offline", true);
     els.modelSelect.innerHTML = "";
-    els.modelHint.textContent = "Start Ollama, or pull a model such as llama3.1, qwen2.5, mistral, or gemma2.";
+    els.modelHint.textContent = "Set OLLAMA_HOST and OLLAMA_API_KEY for cloud, or start local Ollama and pull a model such as llama3.1, qwen2.5, mistral, or gemma2.";
   }
 }
 
